@@ -1,0 +1,338 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@font-face {
+  font-family: "Clash Display";
+  src: url("./fonts/ClashDisplay-Variable.woff2") format("woff2");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("./fonts/InterVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("./fonts/InterVariable-Italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Arial resized to match each font, so text doesn't jump when they load. */
+@font-face {
+  font-family: "Clash Display Fallback";
+  src: local("Arial");
+  ascent-override: 77.76%;
+  descent-override: 21.84%;
+  line-gap-override: 7.86%;
+  size-adjust: 114.46%;
+}
+
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial");
+  ascent-override: 89.79%;
+  descent-override: 22.36%;
+  line-gap-override: 0%;
+  size-adjust: 107.89%;
+}
+
+@custom-variant dark (&:is(.dark *));
+@custom-variant no-noise (&:is(:root[data-no-noise="true"] *));
+
+@theme {
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-background: hsl(var(--background));
+
+  --color-foreground: hsl(var(--foreground));
+  --color-foreground-contrast: hsl(var(--foreground-contrast));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --color-create: hsl(var(--create));
+  --color-create-foreground: hsl(var(--create-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --color-link-hover: hsl(var(--link-hover));
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  --font-sans: "Inter", "Inter Fallback";
+  --font-display: "Clash Display", "Clash Display Fallback";
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+}
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 2rem;
+
+  @media (width >= --theme(--breakpoint-sm)) {
+    max-width: none;
+  }
+
+  @media (width >= 1400px) {
+    max-width: 1400px;
+  }
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+@utility outline-hidden {
+  outline-style: none;
+}
+
+@utility link-text {
+  @apply text-primary outline-hidden outline-[none] outline-offset-0 underline underline-offset-2 select-auto;
+
+  @apply duration-100 before:duration-100 transition-colors before:transition-transform;
+
+  @apply relative z-0 before:content-[''] before:absolute before:block before:-z-10 before:rounded-xs before:scale-y-0 before:bg-primary before:origin-bottom;
+
+  @apply before:top-0 before:-inset-x-0.5 before:-bottom-0.5;
+
+  @apply hover:rounded-xs focus-visible:rounded-xs hover:text-primary-foreground hover:before:scale-y-100 focus-visible:text-primary-foreground focus-visible:before:scale-y-100;
+
+  outline-style: none;
+
+  @apply motion-reduce:transition-none motion-reduce:before:transition-none;
+}
+
+@utility abs-center {
+  @apply absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2;
+}
+
+@utility star-divider {
+  @apply text-[0.66em] align-[0.125em] tracking-[0.2em];
+
+  &:before {
+    content: "." / "";
+    font-size: 0.01px;
+    clip: rect(0, 0, 0, 0);
+    color: transparent;
+  }
+}
+
+@utility link-text-wrapper {
+  & a {
+    @apply link-text text-nowrap;
+  }
+
+  & a:has(.logo) {
+    @apply pl-0.5 pr-1 -mr-1;
+  }
+
+  & .divider {
+    @apply star-divider;
+  }
+
+  & .divider {
+    @apply max-lg:block max-lg:w-0 max-lg:h-0 max-lg:overflow-hidden;
+  }
+
+  & .logo {
+    @apply inline-block overflow-hidden mr-1.5 rounded-sm align-[-0.18em] pointer-events-none relative;
+
+    @apply text-foreground/20;
+  }
+
+  & .logo::after {
+    @apply inset-shadow-[0_0_0_1px];
+    content: "";
+    position: absolute;
+    inset: 0;
+    display: block;
+    border-radius: inherit;
+  }
+
+  & .logo img {
+    @apply size-5 object-cover;
+  }
+}
+
+@utility container {
+  @apply px-8;
+
+  @media (width >= 40rem) {
+    @apply px-16;
+  }
+}
+
+:root {
+  --background: hsl(246 100% 98%);
+  --foreground: hsl(224 71.4% 4.1%);
+  --foreground-contrast: hsl(246 40% 98%);
+
+  --muted: hsl(246 14.3% 95.9%);
+  --muted-foreground: hsl(246 8.9% 46.1%);
+
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(224 71.4% 4.1%);
+
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(222.2 84% 4.9%);
+
+  --border: hsl(246 13% 91%);
+  --input: hsl(246 13% 91%);
+
+  --primary: hsl(258 100% 60.1%);
+  --primary-foreground: hsl(246 100% 98%);
+
+  --secondary: hsl(246 14.3% 95.9%);
+  --secondary-foreground: hsl(246.9 39.3% 11%);
+
+  --accent: hsl(246 14.3% 93%);
+  --accent-foreground: hsl(246.9 39.3% 11%);
+
+  --destructive: hsl(0 84.2% 60.2%);
+  --destructive-foreground: hsl(210 20% 98%);
+
+  --ring: hsl(217.9 10.6% 64.9%);
+
+  --create: hsl(142.43 71.81% 29.22%);
+  --create-foreground: hsl(142.43 40% 98%);
+
+  --link-hover: hsl(258 100% 40.1%);
+}
+
+.dark {
+  --background: hsl(246 20% 7%);
+  --foreground: hsl(246 40% 98%);
+  --foreground-contrast: hsl(246 40% 98%);
+
+  --muted: hsl(246 27.9% 16.9%);
+  --muted-foreground: hsl(246 10.6% 64.9%);
+
+  --popover: hsl(224 71.4% 4.1%);
+  --popover-foreground: hsl(210 20% 98%);
+
+  --card: hsl(246 40% 4.9%);
+  --card-foreground: hsl(210 40% 98%);
+
+  --border: hsl(246 20% 16.9%);
+  --input: hsl(246 20% 16.9%);
+
+  --primary: hsl(246 100% 70.1%);
+  --primary-foreground: hsl(220.9 39.3% 11%);
+
+  --secondary: hsl(246 27.9% 16.9%);
+  --secondary-foreground: hsl(210 20% 98%);
+
+  --accent: hsl(246 30% 20%);
+  --accent-foreground: hsl(210 20% 98%);
+
+  --destructive: hsl(0deg 84.24% 60.2%);
+  --destructive-foreground: hsl(0 85.7% 97.3%);
+
+  --create: hsl(142.43 71.81% 29.22%);
+  --create-foreground: hsl(142.43 40% 98%);
+
+  --ring: hsl(215 27.9% 16.9%);
+
+  --link-hover: hsl(246 100% 80.1%);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-foreground-contrast: var(--foreground-contrast);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-ring: var(--ring);
+  --color-create: var(--create);
+  --color-create-foreground: var(--create-foreground);
+  --color-link-hover: var(--link-hover);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  *:focus:not(:focus-visible) {
+    @apply outline-hidden;
+  }
+
+  *:focus-visible {
+    @apply outline-2 outline-dashed outline-primary;
+  }
+}

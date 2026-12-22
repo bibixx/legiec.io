@@ -9,9 +9,10 @@
 # testing
 /coverage
 
-# next.js
+# cloudflare
+/dist/
+/.cloudflare/
 /.next/
-/out/
 
 # production
 /build
@@ -33,7 +34,6 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
-next-env.d.ts
 
 *.csv.ts
 .env*
