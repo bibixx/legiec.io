@@ -16,3 +16,7 @@ export default async function Slug(props: SlugProps) {
   // link changes in the CMS.
   redirect(link.url, RedirectType.replace);
 }
+
+// Render each slug on its first visit, then serve it from the CDN until the
+// links cache is cleared or expires.
+export const generateStaticParams = () => [];
