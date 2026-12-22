@@ -8,6 +8,7 @@ import { useLayoutEffect, useRef } from "react";
 import { useStuckBottom } from "@/lib/useStuckBottom";
 import styles from "./Hero.module.css";
 import Image from "next/image";
+import Link from "next/link";
 
 const isSafari26 = (() => {
   if (typeof window === "undefined") {
@@ -138,11 +139,9 @@ export const Hero = ({ contactMeans, hero }: HeroProps) => {
               styles.avatarWrapper,
             )}
           >
-            <a
+            <Link
               className="block link-text-wrapper relative w-full h-full rounded-full overflow-hidden group/photo outline-0"
-              href="https://bartek.craft.me/info"
-              target="_blank"
-              rel="noopener"
+              href="/info"
             >
               <Image
                 src="/photo.jpg"
@@ -163,7 +162,7 @@ export const Hero = ({ contactMeans, hero }: HeroProps) => {
                 </span>
               </div>
               <div className="absolute pointer-events-none inset-1 ring-4 ring-foreground/10 rounded-[inherit] z-10"></div>
-            </a>
+            </Link>
           </div>
         </div>
       </div>

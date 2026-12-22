@@ -193,3 +193,58 @@ export async function getSections(): Promise<{
     contactMeans,
   };
 }
+
+const SPEAKER_INFO_QUERY = `
+{
+  speakerInfo {
+    name
+    bios {
+      id
+      language
+      short
+      full
+    }
+    photos {
+      id
+      url
+      responsiveImage(imgixParams: {fm: jpg, w: 1200 }) {
+        ...responsiveImageFragment
+      }
+    }
+    socials {
+      id
+      alt
+      icon
+      url
+    }
+  }
+}
+
+${responsiveImageFragment}
+`;
+
+export interface SpeakerBio {
+  id: string;
+  language: "en" | "pl";
+  short: string;
+  full: string;
+}
+
+export interface SpeakerPhoto {
+  id: string;
+  url: string;
+  responsiveImage: ResponsiveImage;
+}
+
+export interface SpeakerInfo {
+  name: string;
+  bios: SpeakerBio[];
+  photos: SpeakerPhoto[];
+  socials: ContactMeans[];
+}
+
+export async function getSpeakerInfo(): Promise<SpeakerInfo | null> {
+  const data = await fetchAPI(SPEAKER_INFO_QUERY);
+
+  return (data?.speakerInfo ?? null) as SpeakerInfo | null;
+}
