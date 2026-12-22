@@ -65,7 +65,7 @@ const Box = ({ item }: BoxProps) => {
           <a
             href={item.url}
             target="_blank"
-            className="block p-2 py-3 select-none outline-hidden relative z-10"
+            className="block p-2 py-3 text-balance select-none outline-hidden relative z-10"
           >
             {item.title}
           </a>
