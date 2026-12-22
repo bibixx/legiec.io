@@ -15,8 +15,9 @@ const responsiveImageFragment = `
 interface FetchAPIOptions {
   variables?: any;
   preview?: boolean;
+  cache?: RequestCache;
 }
-async function fetchAPI(query: string, options?: FetchAPIOptions) {
+export async function fetchAPI(query: string, options?: FetchAPIOptions) {
   const url = new URL(API_URL);
   url.searchParams.set("nonce", Date.now().toString());
   const preview = options?.preview ?? USE_PREVIEW;
@@ -31,7 +32,7 @@ async function fetchAPI(query: string, options?: FetchAPIOptions) {
   }
 
   const res = await fetch(url, {
-    cache: "force-cache",
+    cache: options?.cache ?? "force-cache",
     method: "POST",
     headers,
     body: JSON.stringify({
