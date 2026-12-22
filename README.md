@@ -49,3 +49,7 @@ Content from DatoCMS is baked in at build time. After editing it, start the "Clo
 ## Old blog
 
 Redirect Rules on the `legiec.io` zone in Cloudflare permanently redirect the posts from blog.legiec.io to `/blog`. They need the proxied `blog` DNS record, which is only a placeholder.
+
+## Old slides
+
+Redirect Rules on the same zone permanently redirect slides.legiec.io to `/slides`, and its index to the homepage. They need the proxied `slides` DNS record, which is only a placeholder.
