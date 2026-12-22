@@ -101,10 +101,13 @@ const CardTitle = ({ card: c }: CardTitleProps) => {
   if (titleBlock.__typename === "TeachTitleRecord") {
     return titleBlock.location ? (
       <>
-        <div className="sr-only">{c.title}</div>
         <div>
           <span className="sr-only">Location: </span>
           {titleBlock.location}
+        </div>
+        <div className="text-sm opacity-70">
+          <span className="sr-only">Title: </span>
+          {c.title}
         </div>
       </>
     ) : (
