@@ -28,42 +28,46 @@
   @apply outline-dashed outline-2 outline-offset-2 outline-primary;
 }
 
-.imageBackground {
+.background {
   @apply aspect-video absolute top-0 left-0 w-full h-full;
   @apply opacity-0;
   @apply transition-opacity grid-duration;
+}
+
+/* Only the image is dimmed. A color from the CMS is shown exactly as picked. */
+.backgroundImage {
   @apply invert-0 brightness-[0.7] saturate-200 blur-md;
 }
 
-:global(.dark) .imageBackground {
+:global(.dark) .backgroundImage {
   @apply invert-[0.05] brightness-[0.3] blur-sm saturate-[1];
 }
 
-@utility imageBackgroundDarkHover {
+@utility backgroundDarkHover {
   @apply opacity-100;
 }
 
-:global(.dark) .boxWrapper:hover .imageBackground,
-:global(.dark) .boxWrapper:has(a:focus-visible) .imageBackground {
-  @apply imageBackgroundDarkHover;
+:global(.dark) .boxWrapper:hover .background,
+:global(.dark) .boxWrapper:has(a:focus-visible) .background {
+  @apply backgroundDarkHover;
 }
 
-@utility imageBackgroundHover {
+@utility backgroundHover {
   @apply opacity-25;
 }
 
-.boxWrapper:hover .imageBackground,
-.boxWrapper:has(a:focus-visible) .imageBackground {
-  @apply imageBackgroundHover;
+.boxWrapper:hover .background,
+.boxWrapper:has(a:focus-visible) .background {
+  @apply backgroundHover;
 }
 
 @media (pointer: coarse) {
-  :global(.dark) .imageBackground {
-    @apply imageBackgroundDarkHover;
+  :global(.dark) .background {
+    @apply backgroundDarkHover;
   }
 
-  .imageBackground {
-    @apply imageBackgroundHover;
+  .background {
+    @apply backgroundHover;
   }
 }
 

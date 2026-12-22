@@ -39,10 +39,13 @@ const Box = ({ item }: BoxProps) => {
   return (
     <div className={styles.boxWrapper}>
       {item.background == null ? (
-        <Img className={styles.imageBackground} img={item.img} />
+        <Img
+          className={cn(styles.background, styles.backgroundImage)}
+          img={item.img}
+        />
       ) : (
         <div
-          className={styles.imageBackground}
+          className={styles.background}
           style={{ backgroundColor: item.background }}
         />
       )}

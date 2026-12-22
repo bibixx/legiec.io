@@ -27,6 +27,16 @@ curl -X POST -H "Authorization: Bearer $REVALIDATE_SECRET" <dev server URL>/api/
 
 A page or a file in `public` takes precedence over a short link with the same name.
 
+## Card colors
+
+A card's **Background** in DatoCMS fills the area behind its title on hover, and all the time on touch screens. The site shows the color exactly as picked, so pick one that is already dark enough for the white title:
+
+- **Dark artwork**: use the color at the bottom edge of the image, so the title looks like part of it.
+- **Bright artwork**: use the same hue, darkened until its brightest RGB channel is about 80 (`#f0db4f` becomes `#524b1b`).
+- **White artwork**: use a darkened accent color from the image (WarsawJS red `#f7302f` becomes `#8a1210`), because darkened white is just gray.
+
+Without a color, the card shows a blurred and dimmed copy of its image. Like all page content, colors change on the next deploy.
+
 ## Deployment
 
 ```bash
