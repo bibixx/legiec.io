@@ -39,9 +39,11 @@ Without a color, the card shows a blurred and dimmed copy of its image. Like all
 
 ## Deployment
 
-```bash
-pnpm run deploy
-```
+Pushing to `main` deploys to production through Cloudflare Workers Builds.
+
+Content from DatoCMS is baked in at build time. After editing it, start the "Cloudflare" build trigger in DatoCMS. It only starts by itself for scheduled publications.
+
+`pnpm run deploy` deploys your local copy, including uncommitted changes, so you normally don't need it.
 
 ## Old blog
 
