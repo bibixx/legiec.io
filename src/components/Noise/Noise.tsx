@@ -1,17 +1,18 @@
 import styles from "./Noise.module.css";
 import animationStyles from "./Noise.animation.module.css";
 import noiseSrcSet from "@/assets/noise.jpg?w=640;1080;1920;2560;3840&format=webp&quality=75&as=srcset";
-import { useLocation } from "@tanstack/react-router";
+import { useMatch } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
 import { useCallback, useRef } from "react";
 import { randomBoolean, randomNumber } from "@/lib/random";
 import { safeParseInt } from "@/lib/number";
 
 export const Noise = () => {
-  // It gets in the way of reading longer texts.
-  const isBlog = useLocation({
-    select: ({ pathname }) => /^\/blog(\/|$)/.test(pathname),
-  });
+  // It gets in the way of reading longer texts. Uses the match, because the
+  // location changes before the new page is rendered.
+  const isBlog =
+    useMatch({ from: "/blog", shouldThrow: false, select: () => true }) ??
+    false;
 
   const noiseForTextRef = useRef<HTMLDivElement>(null);
   const noiseForRestRef = useRef<HTMLDivElement>(null);
