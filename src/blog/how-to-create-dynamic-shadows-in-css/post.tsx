@@ -125,6 +125,12 @@ export const Body = () => (
       tvs with leds behind that were quite popular some time ago. (NOTE: Chrome
       doesn’t handle it very well, however on Firefox it works ok).
     </p>
+    <blockquote>
+      <p>
+        <strong>Update (December 2026):</strong> More than 8 years later Chrome
+        still doesn’t handle it very well.
+      </p>
+    </blockquote>
     <Demo files={demos} name="gif" background="#151515" height={634} />
   </>
 );
