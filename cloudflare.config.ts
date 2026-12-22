@@ -8,6 +8,7 @@ export default defineConfig({
     entrypoint,
     compatibilityDate: "2026-12-17",
     compatibilityFlags: ["nodejs_compat"],
+    domains: ["legiec.io"],
     workersDev: true,
     observability: { enabled: true },
     // Videos need byte ranges, see src/server/video.ts.
