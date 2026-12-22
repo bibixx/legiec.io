@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deploying JS app from hours of setup to seconds of joy</title>
+<style>
+/* Slides are laid out on a 1920×1080 canvas, where 1rem is 100px. */
+html { font-size: min(100vw / 19.2, 100vh / 10.8); background: #000; }
+* { box-sizing: border-box; margin: 0; }
+body { height: 100vh; overflow: hidden; color: #fff; -webkit-font-smoothing: antialiased; font: 0.3rem/1.2 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+section { position: absolute; inset: 0; width: 19.2rem; height: 10.8rem; margin: auto; display: grid; place-content: center; justify-items: center; text-align: center; overflow: hidden; }
+section:not(.current) { display: none; }
+h1, h2 { font-size: 1.12rem; font-weight: 500; }
+h1 { font-size: 0.97rem; }
+section > h2:not(:only-child) { position: absolute; top: 0.8rem; inset-inline: 0; }
+a { color: inherit; text-underline-offset: 0.1em; }
+code, pre { font-family: Courier, "Courier New", monospace; }
+pre { font-size: 0.44rem; text-align: left; }
+/* Places an element at the canvas coordinates it had in Keynote. */
+.at { position: absolute; left: calc(var(--x) * 0.01rem); top: calc(var(--y) * 0.01rem); width: calc(var(--w) * 0.01rem); }
+table { border-collapse: collapse; table-layout: fixed; }
+td, th { border: 1px solid #888; padding: 0.02rem; font-weight: 400; }
+td img { display: block; margin: auto; }
+.compare { height: 8rem; }
+.compare td { height: 50%; }
+.io { position: absolute; top: 2.86rem; left: 50%; translate: -50%; height: 6.97rem; }
+.io th { height: 0.74rem; }
+.io td { vertical-align: top; }
+.io pre { font-size: 0.38rem; }
+.numbers td { font: 1rem/1 Courier, "Courier New", monospace; vertical-align: middle; }
+.flow { position: absolute; top: 1.16rem; width: 6rem; font-weight: 700; font-size: 0.45rem; }
+.flow small { display: block; font-size: 0.3rem; }
+.flow i { display: block; position: relative; width: 2px; margin: 0.28rem auto; height: 0.95rem; background: #fff; font: 700 0.23rem/0.95rem "Helvetica Neue", Helvetica, Arial, sans-serif; text-indent: 0.32rem; white-space: nowrap; }
+.flow i::after { content: ""; position: absolute; top: 100%; left: 50%; translate: -50% -1px; border: solid transparent; border-width: 0.1rem 0.05rem 0; border-top-color: #fff; }
+.builders { position: absolute; top: 3.55rem; left: 3.4rem; width: 14rem; columns: 2; column-gap: 0; padding: 0; list-style: none; text-align: left; font-size: 0.34rem; line-height: 0.82rem; color: #ddd; }
+.builders li::before { content: "- "; color: #777; }
+.legend { font-weight: 700; font-size: 0.31rem; text-align: left; }
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html { font-size: 100px; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  body { height: auto; overflow: visible; }
+  section, section:not(.current) { display: grid; position: relative; margin: 0; background: #000; break-after: page; }
+}
+</style>
+</head>
+<body>
+<section><h1>Deploying JS app<br>from hours of setup to<br>seconds of joy</h1></section>
+
+<section>
+  <img class="at" style="--x: 281; --y: 309; --w: 462; border-radius: 50%" src="images/bartek.webp" alt="Bartek Legięć">
+  <div class="at" style="--x: 908; --y: 410; --w: 900; text-align: left; font-weight: 700; font-size: 0.32rem; color: #7f7f7f">
+    <h2 style="color: #fff; margin-bottom: 0.24rem">Bartek Legięć</h2>
+    <p>Frontend developer @ netguru</p>
+    <p style="margin-top: 0.25rem"><a href="https://legiec.io">https://legiec.io</a></p>
+  </div>
+</section>
+
+<section><h2>1. Web hosting</h2></section>
+<section><img class="at" style="--x: 120; --y: 15; --w: 1680" src="images/ftp-client.webp" alt="FTP client with local files on the left and the server’s files on the right"></section>
+<section><h2>Issues?</h2></section>
+
+<section><h2>2. VPS</h2></section>
+<section><p style="font-size: 0.53rem; font-weight: 300; width: 17rem"><b style="font-weight: 700">Virtual private server</b> – virtual machine sold as a service by an Internet hosting service</p></section>
+<section>
+  <img class="at" style="--x: 387; --y: 255; --w: 386" src="images/aws.webp" alt="AWS">
+  <img class="at" style="--x: 1027; --y: 130; --w: 611" src="images/azure.webp" alt="Azure">
+  <img class="at" style="--x: 762; --y: 542; --w: 396" src="images/digitalocean.webp" alt="DigitalOcean">
+</section>
+<section>
+  <table class="compare" style="width: 12.29rem">
+    <tr><td><img style="width: 2.64rem" src="images/aws.webp" alt="AWS"></td><td>Has free tier, more pricing options</td><td>A lot of additional services that can be easily integrated with main server</td></tr>
+    <tr><td><img style="width: 3.16rem" src="images/digitalocean.webp" alt="DigitalOcean"></td><td>$5 min</td><td>Easy setup</td></tr>
+  </table>
+</section>
+<section><img style="width: 7.78rem" src="images/docker.webp" alt="Docker"></section>
+<section>
+  <img class="at" style="--x: 160; --y: 200; --w: 1600" src="images/containers-vs-vms.webp" alt="Containers share the host operating system through Docker, while each virtual machine has its own guest operating system on top of a hypervisor">
+</section>
+<section><pre>FROM node:dubnium
+WORKDIR /app
+COPY . .
+RUN yarn install
+CMD [“npm”, “start”]</pre></section>
+<section><h2>DEMO</h2></section>
+<section><h2>Domains?</h2></section>
+<section>
+  <div class="flow" style="left: 3.6rem">User<i></i>DNS<i></i>root Nginx<i></i>Docker<i></i>Nginx</div>
+  <div class="flow" style="left: 9.6rem; top: 1.72rem">Developer<i>Commit</i>GH<i></i>Circle CI<small>Testing + triggering build</small><i>SSH</i>DO<small>Building and deploying</small></div>
+</section>
+<section><h2>Issues?</h2></section>
+
+<section><h2>3. Heroku</h2></section>
+<section>
+  <table class="compare" style="width: 14.61rem">
+    <tr><td>VPS</td><td>We have to setup all of the infrastructure ourselves</td><td>We have one dedicated space on the sever for us</td><td>We have to create our own integration with development process</td><td>Scalable but with an effort</td></tr>
+    <tr><td>Heroku</td><td>Almost no setup needed</td><td>We have no idea where the data/files are exactly located</td><td>Easier to deploy new code through CLI or GitHub integrations</td><td>Easy to scale</td></tr>
+  </table>
+</section>
+<section>
+  <h2>Language support</h2>
+  <img class="at" style="--x: 123; --y: 455; --w: 1675" src="images/heroku-buildpacks.webp" alt="Buildpacks for Clojure, Go, Gradle, Java, Node.js, PHP, Python, Ruby and Scala">
+</section>
+<section><img style="width: 18.4rem" src="images/heroku-dyno-pricing.webp" alt="Heroku pricing: Free, Hobby for $7, Standard and Performance for $25–$500 per dyno a month"></section>
+<section><img style="width: 18.4rem" src="images/heroku-postgres-pricing.webp" alt="Heroku Postgres pricing: Hobby for $0–$9, Standard for $50–$4,500, Premium for $200–$8,500 a month"></section>
+<section><h2>DEMO</h2></section>
+<section><h2>Domains?</h2></section>
+<section><h2>GitHub integration</h2></section>
+<section><h2>Issues?</h2></section>
+
+<section><h2>4. now.sh</h2></section>
+<section><h2>λ</h2></section>
+<section><pre style="font-size: 1.12rem">(arg1, arg2, arg3) =&gt; value</pre></section>
+<section>
+  <h2><code>f(x) = x^2+3</code></h2>
+  <table class="io numbers" style="width: 12.29rem">
+    <tr><th style="height: 0.6rem">Input</th><th>Output</th></tr>
+    <tr><td>1</td><td>4</td></tr>
+    <tr><td>2</td><td>7</td></tr>
+    <tr><td>3</td><td>12</td></tr>
+  </table>
+</section>
+<section>
+  <h2>HTML</h2>
+  <table class="io" style="width: 12.77rem">
+    <tr><th>Input</th><th>Output</th></tr>
+    <tr><td></td><td><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Page Title&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h1&gt;This is a Heading&lt;/h1&gt;
+&lt;p&gt;This is a paragraph.&lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre></td></tr>
+  </table>
+</section>
+<section>
+  <h2>PHP</h2>
+  <table class="io" style="width: 12.29rem">
+    <tr><th>Input</th><th>Output</th></tr>
+    <tr><td><pre>$myVar = “Hello World!”</pre></td><td><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+
+&lt;?php
+  echo $myVar;
+?&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre></td></tr>
+  </table>
+</section>
+<section>
+  <h2>Node.js request</h2>
+  <table class="io" style="width: 13rem">
+    <tr><th>Input</th><th>Output</th></tr>
+    <tr><td><pre>request = {
+  /* … */
+}
+
+response = {
+  end: () =&gt; { /* ... */ }
+}
+
+response.end(“Hello world!”)</pre></td><td><pre>Hello world!</pre></td></tr>
+  </table>
+</section>
+<section><pre style="font-size: 0.59rem">module.exports = (req, res) =&gt; {
+  res.end(`The time is ${new Date()}`);
+}</pre></section>
+<section><h2>DEMO</h2></section>
+<section>
+  <h2>Routing</h2>
+  <pre>{
+  "version": 2,
+  "routes": [{ "src": "/about", "dest": "/about.html" }]
+}</pre>
+</section>
+<section>
+  <h2 style="font-size: 0.94rem; top: 0.34rem">Multiple languages in one<br>deployment</h2>
+  <pre>{
+  "version": 2,
+  "routes": [{ "src": “*.php", "use": "@now/php" }],
+  "builds": [{ "src": "*.js", "use": "@now/node" }]
+}</pre>
+</section>
+<section>
+  <h2>Custom domains</h2>
+  <pre>{
+  "version": 2,
+  "alias": "my-zeit-domain.live"
+}</pre>
+</section>
+<section><h2>Pricing</h2></section>
+<section><img class="at" style="--x: 142; --y: 0; --w: 1636" src="images/now-pricing.webp" alt="now.sh pricing: free forever, or starting at $0.99 a month with higher limits"></section>
+<section><h2>GitHub integration</h2></section>
+<section>
+  <h2>Language support</h2>
+  <div class="builders-title at" style="--x: 340; --y: 300; --w: 600; text-align: left; font-size: 0.34rem; line-height: 0.6rem; color: #777">Official Builders</div>
+  <ul class="builders">
+    <li>Static (@now/static)</li><li>Static Builder (@now/static-build)</li><li>Node.js (@now/node)</li><li>Node.js Server (@now/node-server)</li><li>Next.js (@now/next)</li><li>Go (@now/go)</li><li>PHP (@now/php)</li>
+    <li style="break-before: column">Python (@now/python)</li><li>Rust (@now/rust)</li><li>Bash (@now/bash)</li><li>mdx-deck (@now/mdx-deck)</li><li>OptiPNG (@now/optipng)</li><li>HTML Minifier (@now/html-minifier)</li><li><b>Markdown (@now/md)</b></li>
+  </ul>
+</section>
+<section>
+  <h2>CDN</h2>
+  <img class="at" style="--x: 278; --y: 262; --w: 1364" src="images/cdn-map.webp" alt="World map where users connect to the nearest CDN server, and CDN servers connect to one origin server in the USA">
+  <p class="at legend" style="--x: 400; --y: 840; --w: 212; background: #000; padding: 0.08rem 0.06rem">Origin server</p>
+  <p class="at legend" style="--x: 400; --y: 905; --w: 212; background: #000; padding: 0.08rem 0.06rem">CDN server</p>
+  <p class="at legend" style="--x: 400; --y: 969; --w: 212; background: #000; padding: 0.08rem 0.06rem">User</p>
+</section>
+
+<section><h2>5. GitHub pages</h2></section>
+<section><h2>Domains?</h2></section>
+<section><h2>Questions?</h2></section>
+
+<script>
+const slides = [...document.querySelectorAll("section")];
+let current = 0;
+
+function show(index) {
+  slides[current].classList.remove("current");
+  current = Math.max(0, Math.min(index, slides.length - 1));
+  slides[current].classList.add("current");
+  history.replaceState(null, "", `#${current + 1}`);
+}
+
+const fromHash = () => show((parseInt(location.hash.slice(1), 10) || 1) - 1);
+addEventListener("hashchange", fromHash);
+fromHash();
+
+addEventListener("keydown", (event) => {
+  if (event.metaKey || event.ctrlKey || event.altKey) return;
+  const { key } = event;
+  if (key === "f") {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen();
+  } else if (["ArrowRight", "ArrowDown", "PageDown", "Enter"].includes(key) || (key === " " && !event.shiftKey)) {
+    if (key === "Enter" && event.target.closest?.("a")) return;
+    show(current + 1);
+  } else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace", " "].includes(key)) {
+    show(current - 1);
+  } else if (key === "Home") show(0);
+  else if (key === "End") show(slides.length - 1);
+  else return;
+  event.preventDefault();
+});
+
+// Click or tap the left third to go back, the rest to go forward.
+addEventListener("click", (event) => {
+  if (event.target.closest("a") || String(getSelection())) return;
+  show(current + (event.clientX < innerWidth / 3 ? -1 : 1));
+});
+</script>
+</body>
+</html>

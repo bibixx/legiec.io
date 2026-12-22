@@ -24,6 +24,7 @@ curl -X POST -H "Authorization: Bearer $REVALIDATE_SECRET" <dev server URL>/api/
 - **Short links** are read from KV and never from DatoCMS (`src/server/links.ts`). A DatoCMS webhook calls `/api/revalidate`, which copies all links to KV. A cron trigger does the same every hour, in case a webhook got lost. Changes can take about a minute to show up everywhere.
 
 - **Blog posts** are components in `src/blog`. To add one, create a directory with `post.tsx`, `excerpt.tsx` and a cover, then list it in `posts.ts`, `bodies.ts` and `pages` in `vite.config.ts`.
+- **Slides** are static HTML in `public/slides/<deck>/index.html`, served at `/slides/<deck>/`. CSS and JS are inline. Images, videos and fonts are files next to it, linked with relative paths. A file can't be larger than 25 MB, so convert big GIFs to MP4. Decks hosted elsewhere, for example in Figma, get a short link instead.
 
 A page or a file in `public` takes precedence over a short link with the same name.
 
