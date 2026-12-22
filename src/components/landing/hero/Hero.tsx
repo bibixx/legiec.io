@@ -224,7 +224,7 @@ export const Hero = ({ contactMeans, hero }: HeroProps) => {
               >
                 Video source:{" "}
               </span>
-              <span className="text-nowrap">
+              <span className="text-balance min-[21.5rem]:text-nowrap">
                 <span className="italic">
                   Monty Python{APOSTROPHE}s Flying Circus
                 </span>{" "}
