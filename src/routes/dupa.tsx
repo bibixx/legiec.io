@@ -30,7 +30,6 @@ function Dupa() {
             "absolute pointer-events-auto",
 
             "bottom-4 right-4",
-            "2xl:translate-y-full",
 
             "max-md:left-4 max-md:text-center",
 
@@ -41,8 +40,7 @@ function Dupa() {
             href="https://www.netflix.com/title/81764952/"
             target="_blank"
             className={cn(
-              "px-2 py-1 font-semibold underline underline-offset-2 select-auto text-foreground/30 rounded-md transition-colors duration-200 group/source",
-              "max-2xl:text-foreground-contrast/50 max-2xl:decoration-transparent",
+              "px-2 py-1 font-semibold underline underline-offset-2 select-auto text-foreground-contrast/50 decoration-transparent rounded-md transition-colors duration-200 group/source",
               "hover:text-link-hover hover:bg-background/75 hover:backdrop-blur-lg focus-visible:text-link-hover focus-visible:bg-background/75 focus-visible:backdrop-blur-lg",
               "max-md:w-full max-md:block",
             )}
