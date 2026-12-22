@@ -1,0 +1,34 @@
+.img-3 {
+  background-image: url("https://unsplash.it/300/300?image=1022");
+}
+
+.img-4 {
+  background-image: url("https://unsplash.it/300/300?image=981");
+}
+
+body {
+  background: #151515;
+  height: 100vh;
+  width: 100%;
+  margin: 0;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+footer {
+  text-align: center;
+  font-family: system-ui, sans-serif;
+  padding: 3rem 0 0;
+  font-style: italic;
+
+  &,
+  a {
+    color: #fff;
+  }
+}

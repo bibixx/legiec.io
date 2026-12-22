@@ -20,7 +20,15 @@ export default defineConfig(({ mode }) => {
       tailwindcss(),
       cloudflare({ viteEnvironment: { name: "ssr" } }),
       tanstackStart({
-        pages: [{ path: "/" }, { path: "/info" }, { path: "/dupa" }],
+        pages: [
+          { path: "/" },
+          { path: "/info" },
+          { path: "/dupa" },
+          { path: "/blog" },
+          { path: "/blog/how-to-create-dynamic-shadows-in-css" },
+          { path: "/blog/css-grid-vol-1" },
+          { path: "/blog/hexo-is-it-any-good" },
+        ],
         prerender: {
           enabled: true,
           // Emit /info.html, so that /info is served without a redirect.

@@ -1,0 +1,62 @@
+/* Night Owl, as on the old blog. Dark in both themes. */
+.code {
+  margin: 0;
+  padding: 1.25rem;
+  background: #1c2128;
+  color: #d6deeb;
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  font-variant-ligatures: none;
+  tab-size: 2;
+  text-align: left;
+  /* For what the formatter can't break, such as long URLs. */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.code :global(.hljs-comment) {
+  color: #7f93a3;
+  font-style: italic;
+}
+
+.code :global(.hljs-attribute),
+.code :global(.hljs-attr) {
+  color: #80cbc4;
+}
+
+.code :global(.hljs-attr) {
+  font-style: italic;
+}
+
+.code :global(.hljs-string),
+.code :global(.hljs-link) {
+  color: #ecc48d;
+}
+
+.code :global(.hljs-number),
+.code :global(.hljs-literal) {
+  color: #f78c6c;
+}
+
+.code :global(.hljs-tag),
+.code :global(.hljs-built_in) {
+  color: #7fdbca;
+}
+
+.code :global(.hljs-name),
+.code :global(.hljs-selector-tag) {
+  color: #ff6d7e;
+}
+
+.code :global(.hljs-selector-class),
+.code :global(.hljs-selector-id) {
+  color: #addb67;
+}
+
+.code :global(.hljs-selector-pseudo),
+.code :global(.hljs-keyword),
+.code :global(.hljs-symbol) {
+  color: #c792ea;
+}

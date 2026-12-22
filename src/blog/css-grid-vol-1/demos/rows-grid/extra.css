@@ -1,0 +1,21 @@
+body {
+  font: 20px system-ui, sans-serif;
+  font-size: 20px;
+}
+
+@media (max-width: 1400px) {
+  body {
+    font-size: calc(16px + 0.25vw);
+  }
+}
+
+.wrapper div {
+  background: #2962ff;
+  padding: 0.5em;
+  margin: 0.25em;
+  color: #fff;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

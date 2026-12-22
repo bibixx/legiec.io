@@ -1,0 +1,50 @@
+header {
+  grid-area: header;
+  background: pink;
+}
+
+main {
+  grid-area: main;
+  background: lightgreen;
+}
+
+footer {
+  grid-area: footer;
+  background: darkblue;
+}
+
+nav {
+  grid-area: nav;
+  background: orange;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  font-size: calc(16px + 0.25vw);
+}
+
+header,
+footer {
+  height: 64px;
+}
+
+.wrapper * {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+footer {
+  color: #fff;
+}
+
+.start {
+  background: violet;
+}
+
+.end {
+  background: darkred;
+}

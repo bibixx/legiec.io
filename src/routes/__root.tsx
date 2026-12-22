@@ -9,6 +9,7 @@ import { Matomo } from "@/components/Matomo";
 import { Noise } from "@/components/Noise/Noise";
 import { NotFound } from "@/components/NotFound";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { BLOG_THEME_SCRIPT } from "@/lib/blogTheme";
 import { pageMeta } from "@/lib/meta";
 import clashDisplayUrl from "@/styles/fonts/ClashDisplay-Variable.woff2?url";
 import interUrl from "@/styles/fonts/InterVariable.woff2?url";
@@ -51,6 +52,7 @@ function Document({ children }: { children: ReactNode }) {
     <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: NO_NOISE_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: BLOG_THEME_SCRIPT }} />
         <HeadContent />
       </head>
       <body>

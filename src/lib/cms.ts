@@ -205,6 +205,27 @@ export async function getLandingContent(
   };
 }
 
+const CONTACT_QUERY = `
+{
+  contact {
+    means {
+      id
+      alt
+      icon
+      url
+    }
+  }
+}
+`;
+
+export async function getContactMeans(
+  config: CMSConfig,
+): Promise<ContactMeans[]> {
+  const data = await fetchAPI(config, CONTACT_QUERY);
+
+  return (data?.contact?.means ?? []) as ContactMeans[];
+}
+
 const SPEAKER_INFO_QUERY = `
 {
   speakerInfo {

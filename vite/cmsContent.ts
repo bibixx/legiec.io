@@ -1,11 +1,13 @@
 import type { Plugin } from "vite";
 import {
+  getContactMeans,
   getLandingContent,
   getSpeakerInfo,
   type CMSConfig,
 } from "../src/lib/cms.ts";
 
 const LOADERS: Record<string, (config: CMSConfig) => Promise<unknown>> = {
+  "virtual:cms/contact": getContactMeans,
   "virtual:cms/landing": getLandingContent,
   "virtual:cms/speaker": getSpeakerInfo,
 };

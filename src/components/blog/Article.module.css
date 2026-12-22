@@ -1,0 +1,104 @@
+/*
+  The title starts at the bottom of a full-screen cover. While scrolling through
+  the first half of the screen, the article moves up over the cover
+  (`--progress` goes from 0 to 1), and halfway there its text fades in.
+*/
+.article {
+  --rise: 10svh;
+
+  max-width: 64rem;
+  margin: calc(100svh - 13rem) auto calc(var(--rise) * -1);
+  padding: 4rem;
+  border-radius: 1rem 1rem 0 0;
+  transform: translateY(calc(var(--progress, 0) * var(--rise) * -1));
+  transition: background-color 0.2s ease-in-out;
+}
+
+.article[data-scrolled] {
+  background-color: var(--background);
+}
+
+.body {
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.article[data-scrolled] .body {
+  opacity: 1;
+}
+
+.title {
+  margin-inline: -1.5rem;
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/*
+  Each line of the title gets its own strip. They overlap, so that together they
+  look like one block.
+*/
+.titleStrips {
+  /* Less at the bottom, where the font has its own space for descenders. */
+  padding: 0.3em 1.5rem 0.18em;
+  border-radius: 0.5rem;
+  background: var(--background);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Above the strips, or each one would cover the end of the previous line. */
+.titleText {
+  position: relative;
+}
+
+/* The article is a full-width panel with the title inside. */
+@media (width < 62.5rem) {
+  .article {
+    margin-top: calc(100svh - 16rem);
+    padding: 2rem 2rem 3rem;
+    background-color: var(--background);
+    border-radius: 0.5rem 0.5rem 0 0;
+  }
+
+  .body {
+    opacity: 1;
+  }
+
+  .title {
+    margin-inline: 0;
+    font-size: 2.5rem;
+  }
+
+  .titleStrips {
+    padding: 0;
+    background: none;
+  }
+}
+
+@media (width < 40rem) {
+  .article {
+    padding-inline: 1.25rem;
+  }
+
+  .title {
+    font-size: 2.125rem;
+  }
+}
+
+@media (scripting: none) {
+  .article {
+    background-color: var(--background);
+  }
+
+  .body {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .article {
+    --rise: 0px;
+  }
+}
